@@ -1,0 +1,16 @@
+{
+  "products": [
+    { "id": 1, "title": "Keyboard", "price": 1200, "category": "Peripherals", "stock": 5 },
+    { "id": 2, "title": "Mouse", "price": 800, "category": "Peripherals", "stock": 12 },
+    { "id": 3, "title": "Monitor 27\"", "price": 7500, "category": "Displays", "stock": 3 },
+    { "id": 4, "title": "Monitor 24\"", "price": 5200, "category": "Displays", "stock": 8 },
+    { "id": 5, "title": "Laptop Stand", "price": 950, "category": "Accessories", "stock": 20 },
+    { "id": 6, "title": "USB-C Hub", "price": 1100, "category": "Accessories", "stock": 15 },
+    { "id": 7, "title": "Webcam HD", "price": 1600, "category": "Peripherals", "stock": 7 },
+    { "id": 8, "title": "Headset", "price": 2100, "category": "Audio", "stock": 9 },
+    { "id": 9, "title": "Speakers", "price": 1850, "category": "Audio", "stock": 6 },
+    { "id": 10, "title": "Microphone", "price": 2400, "category": "Audio", "stock": 4 },
+    { "id": 11, "title": "Mouse Pad", "price": 300, "category": "Accessories", "stock": 40 },
+    { "id": 12, "title": "Gaming Monitor 32\"", "price": 11200, "category": "Displays", "stock": 2 }
+  ]
+}

@@ -1,0 +1,55 @@
+<div class="toolbar">
+  <h2>Products</h2>
+  <a class="button" routerLink="/products/new">Додати товар</a>
+</div>
+
+<label class="filter">
+  Категорія:
+  <select [value]="selectedCategory()" (change)="onCategoryChange($event)">
+    <option value="">All</option>
+    @for (c of categories(); track c) {
+      <option [value]="c" [selected]="c === selectedCategory()">{{ c }}</option>
+    }
+  </select>
+</label>
+
+@if (loading()) {
+  <p>Завантаження...</p>
+}
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (!loading() && !error() && filteredProducts().length === 0) {
+  <p>Товарів не знайдено.</p>
+}
+
+<ul class="list">
+  @for (p of pagedProducts(); track p.id) {
+    <li>
+      <a [routerLink]="['/products', p.id]">{{ p.title }}</a>
+      <span class="muted">{{ p.category }} · {{ p.price }} грн · {{ p.stock }} шт.</span>
+      <span class="actions">
+        <a [routerLink]="['/products', p.id, 'edit']">Редагувати</a>
+        <button type="button" class="danger" (click)="remove(p)">Видалити</button>
+      </span>
+    </li>
+  }
+</ul>
+
+@if (totalPages() > 1) {
+  <div class="pagination">
+    <button type="button" (click)="goTo(page() - 1)" [disabled]="page() === 1">Назад</button>
+    @for (n of pages(); track n) {
+      <button type="button" [class.current]="n === page()" (click)="goTo(n)">{{ n }}</button>
+    }
+    <button type="button" (click)="goTo(page() + 1)" [disabled]="page() === totalPages()">Вперед</button>
+  </div>
+}
+
+@defer (on viewport) {
+  <app-product-stats [products]="filteredProducts()" />
+} @placeholder {
+  <p>Loading stats...</p>
+}
